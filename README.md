@@ -94,3 +94,4 @@ then run `yarn test`
 ## Verify contract
 
 Add ETHERSCAN_API_KEY variable to your .env file before running `npx hardhat verify ...`
+
