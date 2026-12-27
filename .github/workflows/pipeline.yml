@@ -14,7 +14,7 @@ on:
 jobs:
   build:
     name: Test
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-latest
 
     env:
       TEST_BSC_PROVIDER: https://bsc-dataseed.binance.org/
@@ -25,42 +25,15 @@ jobs:
       FORCE_COLOR: true
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Use Node.js 14 LTS
-      uses: actions/setup-node@v2
+      uses: actions/setup-node@v4
       with:
         node-version: '14'
 
-    - name: Get yarn cache directory path
-      id: yarn-cache-dir-path
-      run: echo "::set-output name=dir::$(yarn cache dir)"
-
-    - uses: actions/cache@v2
-      id: yarn-cache
-      with:
-        path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-        key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-yarn-
-
-    - name: Cache node_modules
-      id: cache-node-modules
-      uses: actions/cache@v2
-      with:
-        path: node_modules
-        key: ${{ runner.os }}-${{ matrix.node-version }}-nodemodules-${{ hashFiles('**/yarn.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-${{ matrix.node-version }}-nodemodules-
-
     - name: Installing dependencies
       run: yarn install --frozen-lockfile --prefer-offline
-      if: |
-        steps.cache-yarn-cache.outputs.cache-hit != 'true' ||
-        steps.cache-node-modules.outputs.cache-hit != 'true'
-
-   # - name: Check docs are in sync
-   #   run: yarn docs:assert-in-sync
 
     - name: Lint (prettier)
       run: yarn lint:check
